@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap");
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   ClaimDesk design system — ops app (same DNA, denser, darker accents)
+   --------------------------------------------------------------------------- */
+
+:root { --brand: #0f172a; --ink: #0f172a; }
+
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+
+body {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 460px at 90% -12%, rgba(15, 23, 42, 0.08), transparent 60%),
+    radial-gradient(800px 400px at -5% 10%, rgba(79, 70, 229, 0.08), transparent 55%),
+    linear-gradient(180deg, #f6f8fb 0%, #eceff5 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.tabular-nums, .tnum { font-variant-numeric: tabular-nums; }
+.font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.money { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(226 232 240 / 0.9);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -14px rgb(15 23 42 / 0.14);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.05s; } .rise-2 { animation-delay: 0.1s; } .rise-3 { animation-delay: 0.15s; }
+
+/* queue rows respond to hover like cards */
+.row-hover { transition: background 0.15s ease, box-shadow 0.15s ease; }
+.row-hover:hover { background: rgb(238 242 255 / 0.7); box-shadow: inset 3px 0 0 0 #4f46e5; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-weight: 600; border-radius: 0.75rem; transition: all 0.2s ease;
+  cursor: pointer; user-select: none;
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn-dark { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; box-shadow: 0 4px 14px -4px rgb(15 23 42 / 0.45); }
+.btn-dark:hover:not(:disabled) { filter: brightness(1.15); }
+.btn-ghost { background: #fff; border: 1px solid rgb(203 213 225); color: rgb(51 65 85); }
+.btn-ghost:hover:not(:disabled) { background: rgb(248 250 252); border-color: rgb(148 163 184); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.field {
+  width: 100%; border-radius: 0.75rem; border: 1px solid rgb(203 213 225);
+  background: #fff; padding: 0.6rem 0.85rem; font-size: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 4px rgb(99 102 241 / 0.15); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(203 213 225 / 0.8); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgb(148 163 184 / 0.9); background-clip: content-box; border: 2px solid transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
